@@ -10,23 +10,19 @@ The application uses a **Dual-Service Architecture** on Google Cloud Run to ensu
 
 ```mermaid
 graph TD
-    User([User])
+    User(User)
     
     subgraph "Google Cloud Platform"
-        LB[Cloud Load Balancer (Optional)]
-        
-        subgraph "Cloud Run Services"
-            Frontend[Frontend Service<br/>(Nginx + Flutter Web WASM)]
-            Backend[Backend Service<br/>(Serverpod API + Auth)]
-        end
-        
-        DB[(Cloud SQL<br/>PostgreSQL)]
-        Redis[(Redis<br/>Cache)]
+        LB[Cloud Load Balancer]
+        Frontend[Frontend Service<br/>Nginx + Flutter]
+        Backend[Backend Service<br/>Serverpod API]
+        DB[(Cloud SQL PG)]
+        Redis[(Redis Cache)]
     end
     
     User -->|HTTPS| Frontend
     Frontend -->|WASM Client| User
-    User -->|API Calls (HTTPS)| Backend
+    User -->|API Calls HTTPS| Backend
     Backend --> DB
     Backend --> Redis
 ```
