@@ -1,0 +1,11 @@
+class: User
+table: my_butler_user
+fields:
+  email: String
+  name: String
+  phone: String?
+  createdAt: DateTime
+indexes:
+  user_email_unique_idx:
+    fields: email
+    unique: true

@@ -1,0 +1,12 @@
+class: Subscription
+table: my_butler_subscription
+fields:
+  userId: int, relation(parent=my_butler_user)
+  name: String
+  category: String
+  amount: double
+  currency: String
+  billingCycle: String
+  renewalDate: DateTime
+  status: String
+  createdAt: DateTime

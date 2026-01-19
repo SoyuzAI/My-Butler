@@ -1,0 +1,11 @@
+config/passwords.yaml
+.git
+.github
+.gitignore
+test
+build
+.dart_tool
+.idea
+.vscode
+*.iml
+pubspec.lock

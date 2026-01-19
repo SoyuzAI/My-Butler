@@ -1,0 +1,8 @@
+class: Alert
+table: my_butler_alert
+fields:
+  subscriptionId: int, relation(parent=my_butler_subscription)
+  channel: String
+  type: String
+  scheduledAt: DateTime
+  sentAt: DateTime?

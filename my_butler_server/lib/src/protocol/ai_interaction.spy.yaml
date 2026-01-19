@@ -1,0 +1,7 @@
+class: AIInteraction
+table: my_butler_ai_interaction
+fields:
+  userId: int, relation(parent=my_butler_user)
+  prompt: String
+  response: String
+  createdAt: DateTime
